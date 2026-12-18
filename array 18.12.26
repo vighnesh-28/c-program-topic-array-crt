@@ -1,0 +1,47 @@
+#include<stdio.h>
+int main()
+{
+    int i,k,a[5],key,s,n,j,result[5],flag;
+    printf("enter array elements:\n ");
+  for (i=0;i<=4;i++)
+  scanf("%d",&a[i]);
+  printf("enter key: \n");
+  scanf("%d",&key);
+  
+    for(i=0;i<=4;i++)
+    {
+      k=0;
+      s=a[i];
+      result[k]=a[i];
+      for(j=i+1;j<=4;j++)
+        {
+         s+=a[j];
+         //printf("\n-------\n");
+         //printf("\n%d\n",s);
+         //printf("\n-------\n");
+         if(s==key)
+            {
+             result[++k]=a[j];
+             flag=1;
+             break;
+            }
+               
+         else if(s<key)
+         result[++k]=a[j];
+         else
+         s-=a[j];
+         
+        }// j for loop
+        
+        if (flag==1)
+         break;
+                
+    }// i for loop
+    if(k!=0)
+ for(n=0;n<=k;n++)
+  printf("%d ",result[n]);
+  else
+  printf("-1");
+ 
+ 
+}
